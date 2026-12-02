@@ -1,10 +1,13 @@
 # KAOS-RT
 
-A compact cooperative kernel and ecosystem for event-driven single-core embedded systems.
+**English** · [Русский](https://github.com/kaos-rt/.github/blob/main/profile/README.ru.md)
+
+A lightweight cooperative kernel and ecosystem for event-driven single-core embedded systems.
 
 ## Projects
 
 - [KAOS-RT](https://github.com/kaos-rt/kaos-rt) — core, ports, and examples.
+- [CH32V203C8T6 demo](https://github.com/kaos-rt/kaos-rt-demo-ch32v203c8) — a MounRiver Studio 2 project with nonblocking SDI output and a periodic uptime report.
 
 ## Principles
 

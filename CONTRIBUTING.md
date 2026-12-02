@@ -1,69 +1,71 @@
-# Вклад в KAOS-RT
+# Contributing to KAOS-RT
 
-KAOS-RT развивается как компактное и понятное ядро. Хорошее изменение делает
-систему полезнее, не усложняя её модель исполнения и не скрывая важных условий
-от пользователя.
+**English** · [Русский](CONTRIBUTING.ru.md)
 
-Перед изменением ядра прочитайте [контракт](docs/KAOS-RT-CONTRACT.md). Если
-изменение меняет публичный API, семантику событий, таймеров или жизненного цикла
-автомата, сначала опишите предлагаемый сценарий применения в обсуждении задачи.
+KAOS-RT is designed to be a lightweight, readable kernel. A good change makes
+the system more useful while keeping its execution model simple and making
+important requirements explicit.
 
-## Что присылать
+Read the [contract](https://github.com/kaos-rt/kaos-rt/blob/main/docs/KAOS-RT-CONTRACT.md)
+before changing the kernel. If a change affects the public API or the semantics
+of events, timers, or the state-machine lifecycle, describe the intended use
+case in an issue discussion first.
 
-- исправление с воспроизводимым описанием проблемы;
-- новый порт для конкретного МК или семейства;
-- минимальный пример, который показывает практическое применение;
-- уточнение документации, устраняющее неоднозначность;
-- небольшое улучшение ядра с понятной причиной и проверкой результата.
+## What to contribute
 
-Не объединяйте в одном запросе функциональное изменение, рефакторинг и массовое
-форматирование.
+- A fix with a reproducible description of the problem.
+- A port for a specific microcontroller or family.
+- A minimal example that shows a practical use case.
+- A documentation update that resolves an ambiguity.
+- A small kernel improvement with a clear rationale and verification result.
 
-## Границы ядра
+Submit functional changes, refactoring, and broad formatting changes in
+separate pull requests.
 
-Ядро сохраняет статическое размещение памяти, кооперативное выполнение и
-фиксированный порядок обслуживания автоматов. Изменение не должно добавлять
-скрытую динамическую память, поток исполнения, блокирующее ожидание или
-платформенную зависимость в `fsm.c` и `fsm.h`.
+## Kernel boundaries
 
-Callback автомата и `fsm_loop_service()` выполняют ограниченный шаг работы.
-Публичный API меняется только вместе с контрактом и подходящим примером.
+The kernel uses static allocation, cooperative execution, and a fixed order
+for servicing state machines. Keep `fsm.c` and `fsm.h` free of hidden dynamic
+allocation, threads, blocking waits, and platform dependencies.
 
-## Новый или изменённый порт
+A state-machine callback and `fsm_loop_service()` each perform a bounded step.
+When changing the public API, update the contract and a relevant example.
 
-Порт размещается в `port/<семейство_МК>/`. В его README или в описании запроса
-должны быть указаны:
+## New or updated ports
 
-- точная модель МК или поддерживаемое семейство;
-- компилятор и необходимые расширения языка;
-- источник логических тиков и его разрядность;
-- способ создания критической секции;
-- параметр частоты источника времени, задаваемый конфигурацией платы;
-- известные ограничения и способ проверки на целевой платформе.
+Place ports in `port/<mcu-family>/`. In the port README or pull request
+description, specify the following.
 
-Порт не должен задавать частоту аппаратного источника времени по умолчанию.
-Она принадлежит конфигурации платы и её дерева тактирования. Подробнее — в
-[PORTING.md](docs/PORTING.md).
+- Exact microcontroller model or supported family.
+- Compiler and required language extensions.
+- Logical tick source and its counter width.
+- Critical section mechanism.
+- Clock frequency parameter supplied by the board configuration.
+- Known limitations and how to verify the port on the target platform.
 
-## Проверка перед запросом
+Set the hardware clock frequency in the board configuration. Leave it
+undefined by default in the port. See the
+[porting guide](https://github.com/kaos-rt/kaos-rt/blob/main/docs/PORTING.md)
+for details.
 
-В описании запроса укажите:
+## Verification before submission
 
-- цель изменения и затронутые файлы;
-- конфигурацию сборки;
-- выполненную проверку и её результат;
-- платформу для изменений порта или примера.
+Include the following in the pull request description.
 
-Изменение ядра, событий или таймеров проверяйте в прикладном сценарии. Изменение
-порта проверяйте на соответствующей платформе, если она доступна.
+- The purpose of the change and affected files.
+- The build configuration.
+- The checks performed and their results.
+- The platform for port or example changes.
 
-## Документация и лицензия
+Verify changes to the kernel, events, or timers in an application scenario.
+Test port changes on the corresponding target when it is available.
 
-README остаётся краткой точкой входа. Условия работы ядра описываются в
-контракте, а ограничения конкретной платформы — рядом с её портом. Комментарий
-нужен там, где он объясняет нетривиальное решение, предусловие API или
-аппаратное ограничение.
+## Documentation and licensing
 
-Отправляя вклад, автор подтверждает право передать его в проект по
-Apache License 2.0. Не добавляйте сторонний код без совместимой лицензии и
-обязательных уведомлений.
+Keep the README a brief entry point. Describe kernel requirements in the
+contract and platform limitations alongside the relevant port. Use comments
+to explain non-obvious decisions, API preconditions, and hardware constraints.
+
+By contributing, you confirm you have the right to submit your work to the
+project under Apache License 2.0. Include required notices and check license
+compatibility before adding third-party code.
