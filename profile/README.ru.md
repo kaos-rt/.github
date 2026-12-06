@@ -19,8 +19,9 @@
 
 ## С чего начать
 
-Начните с примера для POSIX или STM32 в репозитории KAOS-RT.
+Для работы с платой клонируйте демо вместе с подмодулями. В его README описано, как собрать и прошить проект и посмотреть вывод uptime.
 
-## Экосистема
+- [STM32F407 Black Board](https://github.com/kaos-rt/kaos-rt-demo-stm32f407/blob/main/README.ru.md) — сборка и прошивка из VS Code через ST-Link, вывод через RTT или USART1.
+- [CH32V203C8T6](https://github.com/kaos-rt/kaos-rt-demo-ch32v203c8/blob/main/README.ru.md) — сборка в MounRiver Studio 2, прошивка через WCH-LinkE, вывод через SDI или USART1.
 
-По мере готовности в отдельных репозиториях появятся модули для последовательного ввода-вывода, командной оболочки, шин, хранения данных, сетей и протоколов.
+Чтобы попробовать КАОС на компьютере без платы, запустите [пример POSIX](https://github.com/kaos-rt/kaos-rt/tree/main/example/posix).

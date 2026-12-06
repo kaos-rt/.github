@@ -19,9 +19,9 @@ A lightweight cooperative kernel and ecosystem for event-driven single-core embe
 
 ## Getting started
 
-Start with the KAOS-RT repository and its POSIX or STM32 example.
+On a board, clone the demo with its submodules and follow its README to build, flash, and view the uptime output.
 
-## Ecosystem
+- [STM32F407 Black Board](https://github.com/kaos-rt/kaos-rt-demo-stm32f407/blob/main/README.md) — build and flash from VS Code with ST-Link. View the output over RTT or USART1.
+- [CH32V203C8T6](https://github.com/kaos-rt/kaos-rt-demo-ch32v203c8/blob/main/README.md) — build in MounRiver Studio 2 and flash with WCH-LinkE. View the output over SDI or USART1.
 
-Integrations will be published as separate repositories when they are ready:
-serial I/O, shell, buses, storage, networking, and protocols.
+To try KAOS-RT on a computer without a board, run the [POSIX example](https://github.com/kaos-rt/kaos-rt/tree/main/example/posix).
