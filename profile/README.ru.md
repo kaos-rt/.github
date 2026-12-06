@@ -8,6 +8,7 @@
 
 - [KAOS-RT](https://github.com/kaos-rt/kaos-rt) — ядро, порты и примеры.
 - [Демо для CH32V203C8T6](https://github.com/kaos-rt/kaos-rt-demo-ch32v203c8) — проект для MounRiver Studio 2 с неблокирующим выводом через SDI и периодической печатью времени работы.
+- [Демо для STM32F407](https://github.com/kaos-rt/kaos-rt-demo-stm32f407) — стартовый проект на STM32CubeMX, STM32 HAL и CMake.
 
 ## Принципы
 

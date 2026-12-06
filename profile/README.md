@@ -8,6 +8,7 @@ A lightweight cooperative kernel and ecosystem for event-driven single-core embe
 
 - [KAOS-RT](https://github.com/kaos-rt/kaos-rt) — core, ports, and examples.
 - [CH32V203C8T6 demo](https://github.com/kaos-rt/kaos-rt-demo-ch32v203c8) — a MounRiver Studio 2 project with nonblocking SDI output and a periodic uptime report.
+- [STM32F407 demo](https://github.com/kaos-rt/kaos-rt-demo-stm32f407) — a starter project for STM32CubeMX, STM32 HAL, and CMake.
 
 ## Principles
 
